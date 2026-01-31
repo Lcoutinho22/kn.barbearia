@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR" prefix="og: http://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>STUDIO KN BARBER - Luxo & Estilo</title>
+    <meta name="description" content="Agende seu horário no STUDIO KN BARBER. Experiência premium em cortes e barba.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- PALETA DE CORES "KN LUXURY GOLD" (Baseada na Logo) --- */
+        :root {
+            --kn-gold: #D4AF37;       /* Dourado principal da logo */
+            --kn-gold-light: #F7E7CE; /* Dourado claro para brilho */
+            --kn-black: #0a0a0a;      /* Preto profundo */
+            --kn-silver: #C0C0C0;     /* Prata/Cromado da logo */
+            
+            /* Gradiente Dourado Rico */
+            --gold-gradient: linear-gradient(135deg, var(--kn-gold), var(--kn-gold-light), var(--kn-gold));
+            
+            /* Dark Theme (Padrão - Luxuoso) */
+            --bg-overlay: rgba(5, 5, 5, 0.96);
+            --bg-card: rgba(15, 15, 15, 0.98);
+            --text-main: #FFFFFF;
+            --text-secondary: #B0B0B0;
+            --accent-color: var(--kn-gold);
+            --border-glass: rgba(212, 175, 55, 0.4); /* Borda dourada */
+            --shadow-glass: 0 15px 40px -10px rgba(0, 0, 0, 1);
+            --btn-bg: rgba(212, 175, 55, 0.1);
+            --icon-bg: rgba(212, 175, 55, 0.15);
+            --input-bg: rgba(20, 20, 20, 0.95);
+            --star-color: var(--kn-gold);
+        }
+
+        /* Light Theme (Elegância Clara) */
+        body.light-theme {
+            --bg-overlay: rgba(245, 245, 245, 0.9);
+            --bg-card: rgba(255, 255, 255, 0.98);
+            --text-main: var(--kn-black);
+            --text-secondary: #555555;
+            --accent-color: var(--kn-gold);
+            --border-glass: rgba(212, 175, 55, 0.3);
+            --btn-bg: rgba(212, 175, 55, 0.08);
+            --icon-bg: rgba(212, 175, 55, 0.12);
+            --input-bg: rgba(240, 240, 240, 0.9);
+            --star-color: var(--kn-gold);
+        }
+
+        /* --- RESET --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; -webkit-tap-highlight-color: transparent; transition: all 0.3s ease; }
+        a { text-decoration: none !important; color: inherit; }
+
+        body {
+            background-image: url('./back.jpg'); /* Imagem de fundo */
+            background-size: cover; background-position: center; background-attachment: fixed;
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            color: var(--text-main); padding: 20px 0; overflow-x: hidden; position: relative;
+        }
+        body::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-overlay); z-index: -1; position: fixed;
+        }
+
+        /* --- CARD --- */
+        .glass-card {
+            width: 100%; max-width: 420px; position: relative;
+            background: var(--bg-card); backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+            border: 1px solid var(--border-glass); box-shadow: var(--shadow-glass);
+            border-radius: 35px; padding: 40px 20px; text-align: center;
+            overflow: hidden; z-index: 1;
+        }
+
+        .theme-toggle {
+            position: absolute; top: 25px; right: 25px;
+            background: var(--btn-bg); border: 1px solid var(--border-glass);
+            color: var(--accent-color); width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10;
+        }
+
+        /* --- PERFIL (COM LOGO STUDIO KN) --- */
+        .profile-img {
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            object-fit: contain;
+            border: 2px solid var(--accent-color);
+            background: var(--kn-black); /* Fundo preto para a logo */
+            padding: 5px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6); margin-bottom: 20px;
+        }
+        
+        h1 { 
+            font-size: 1.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; color: var(--text-main); line-height: 1.2;
+            background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; /* Texto Dourado */
+        }
+        body.light-theme h1 { background: none; -webkit-text-fill-color: var(--kn-black); color: var(--kn-black); }
+        
+        h2 { font-size: 0.9rem; font-weight: 700; color: var(--accent-color); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; }
+        .bio-text { font-size: 0.85rem; color: var(--text-secondary); max-width: 90%; margin: 0 auto 30px auto; font-weight: 500; }
+
+        /* --- BOTÕES --- */
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 40px; }
+        .btn-action {
+            background: var(--btn-bg); border: 1px solid var(--border-glass); border-radius: 18px; padding: 16px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+        }
+        .btn-action i { font-size: 1.4rem; color: var(--accent-color); }
+        .btn-action:hover {
+            background: var(--gold-gradient); border-color: transparent;
+            transform: translateY(-5px) scale(1.02); box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        .btn-action:hover i, .btn-action:hover span { color: var(--kn-black); }
+
+        /* --- HORÁRIOS --- */
+        .hours-section {
+            background: rgba(0,0,0,0.3); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 20px; margin-bottom: 40px;
+        }
+        .hours-title { font-size: 0.9rem; font-weight: 700; color: var(--accent-color); text-transform: uppercase; margin-bottom: 15px; }
+        .hours-row { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border-glass); padding: 8px 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .hours-row:last-child { border-bottom: none; }
+        .status-open { color: var(--kn-black); font-weight: 800; font-size: 0.7rem; background: var(--gold-gradient); padding: 3px 8px; border-radius: 4px; }
+        .status-closed { color: var(--text-secondary); font-weight: 700; font-size: 0.7rem; }
+
+        /* --- CARROSSEL MANUAL --- */
+        .section-header { text-align: left; margin-bottom: 15px; padding-left: 10px; border-left: 4px solid var(--accent-color); }
+        .section-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-main); text-transform: uppercase; }
+        
+        .carousel-container { position: relative; width: 100%; margin-bottom: 40px; }
+        .carousel-track-manual {
+            display: flex; gap: 15px; overflow-x: auto; scroll-behavior: smooth; padding-bottom: 10px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        }
+        .carousel-track-manual::-webkit-scrollbar { display: none; }
+
+        .service-card {
+            min-width: 160px; height: 225px; border-radius: 18px; overflow: hidden; position: relative; border: 1px solid var(--border-glass); flex-shrink: 0;
+            transition: transform 0.3s;
+        }
+        .service-card:hover { transform: scale(0.98); border-color: var(--accent-color); }
+        
+        /* FILTRO LUXO PARA IMAGENS (Leve Dourado e Contraste) */
+        .service-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.3s; filter: sepia(0.2) contrast(1.1); }
+        .service-card:hover img { transform: scale(1.05); filter: sepia(0) contrast(1.2) brightness(1.1); }
+
+        .service-info { 
+            position: absolute; bottom: 0; left: 0; width: 100%; 
+            background: linear-gradient(to top, var(--kn-black), transparent); padding: 12px; text-align: left; 
+        }
+        .service-info h4 { color: #FFFFFF; font-size: 0.9rem; margin-bottom: 2px; font-weight: 800; }
+        .service-info span { color: var(--accent-color); font-size: 0.75rem; font-weight: 700; background: rgba(0,0,0,0.6); padding: 2px 6px; border-radius: 4px;}
+
+        /* Setas */
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%); width: 35px; height: 35px; border-radius: 50%;
+            background: var(--gold-gradient); color: var(--kn-black); border: 1px solid var(--border-glass);
+            display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 5; transition: 0.2s;
+        }
+        .nav-btn:active { transform: translateY(-50%) scale(0.9); }
+        .nav-left { left: 0px; } .nav-right { right: 0px; }
+
+        /* --- BARBEIRO --- */
+        .single-barber-container { display: flex; justify-content: center; margin-bottom: 40px; }
+        .team-card {
+            width: 100%; max-width: 280px; background: var(--btn-bg); border: 1px solid var(--border-glass);
+            border-radius: 20px; padding: 25px; text-align: center; position: relative; transition: transform 0.3s ease;
+        }
+        .team-card:hover { transform: translateY(-5px); border-color: var(--accent-color); }
+        /* Filtro Luxo no Barbeiro */
+        .team-avatar { width: 100px; height: 100px; border-radius: 50%; margin-bottom: 15px; border: 3px solid var(--accent-color); object-fit: cover; filter: sepia(0.2) contrast(1.1); }
+        .team-name { font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 5px; }
+        .team-role { font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; }
+        .team-social { display: flex; justify-content: center; gap: 15px; }
+        .team-social a {
+            width: 40px; height: 40px; border-radius: 50%; background: var(--icon-bg); color: var(--text-main);
+            display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border: 1px solid var(--border-glass);
+        }
+        .team-social a:hover { background: var(--gold-gradient); color: var(--kn-black); transform: translateY(-3px) scale(1.1); border-color: transparent; }
+
+        /* --- FAQ --- */
+        .faq-container { margin-bottom: 40px; text-align: left; }
+        .faq-item { background: var(--btn-bg); border: 1px solid var(--border-glass); border-radius: 15px; margin-bottom: 10px; overflow: hidden; }
+        .faq-question { padding: 15px; font-size: 0.85rem; font-weight: 700; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .faq-question i { color: var(--accent-color); transition: transform 0.3s; }
+        .faq-answer { max-height: 0; overflow: hidden; padding: 0 15px; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4; transition: 0.3s; }
+        .faq-item.active .faq-answer { max-height: 100px; padding-bottom: 15px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* --- FORMULÁRIO --- */
+        .schedule-form { background: var(--input-bg); border: 1px solid var(--border-glass); border-radius: 25px; padding: 25px 20px; margin-bottom: 40px; text-align: left; }
+        .form-group { margin-bottom: 15px; }
+        .form-label { display: block; font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 5px; font-weight: 700; margin-left: 5px; text-transform: uppercase; }
+        .form-input, .form-select {
+            width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border-glass);
+            background: var(--btn-bg); color: var(--text-main); font-size: 0.9rem; outline: none; appearance: none; font-weight: 600;
+        }
+        .form-input:focus, .form-select:focus { border-color: var(--accent-color); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.3); }
+        body.light-theme .form-input:focus, body.light-theme .form-select:focus { box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
+        .btn-schedule {
+            width: 100%; background: var(--gold-gradient); color: var(--kn-black); font-weight: 900; padding: 15px; border: none; border-radius: 50px;
+            text-transform: uppercase; font-size: 0.9rem; cursor: pointer; margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); display: flex; align-items: center; justify-content: center; gap: 10px;
+            transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+        }
+        .btn-schedule:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5); filter: brightness(1.1); }
+
+        /* --- FEEDBACK --- */
+        .carousel-wrapper { overflow: hidden; margin-bottom: 40px; }
+        .carousel-track-feedback { display: flex; gap: 15px; width: max-content; animation: scrollInfinite 30s linear infinite; }
+        .feedback-card { width: 250px; background: var(--input-bg); border: 1px solid var(--border-glass); border-radius: 20px; padding: 20px; text-align: left; }
+        .stars { color: var(--star-color); font-size: 0.8rem; margin-bottom: 10px; }
+        .feedback-text { font-size: 0.85rem; font-style: italic; color: var(--text-main); margin-bottom: 10px; }
+        .feedback-author { font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+        @keyframes scrollInfinite { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* --- CTA FINAL --- */
+        .cta-container { margin-top: 10px; margin-bottom: 20px; padding: 0 10px; }
+        .cta-box-final {
+            background: var(--gold-gradient); border-radius: 25px; padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3); cursor: pointer; transition: all 0.4s; text-decoration: none; display: block;
+        }
+        .cta-box-final:hover { transform: scale(1.05) translateY(-5px); filter: brightness(1.1); box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5); }
+
+        .cta-title { color: var(--kn-black); margin: 0; font-size: 1.5rem; font-weight: 900; text-transform: uppercase; }
+        .cta-sub { color: var(--kn-black); font-size: 0.9rem; margin: 5px 0 15px 0; font-weight: 700; }
+        
+        .cta-btn-inner { background: var(--kn-black); color: var(--kn-gold); padding: 12px 35px; border-radius: 50px; font-weight: 800; text-transform: uppercase; font-size: 0.9rem; display: inline-block; }
+        .cta-box-final:hover .cta-btn-inner { background: #FFFFFF; color: var(--kn-black); }
+
+        /* --- FOOTER --- */
+        .footer { border-top: 1px solid var(--border-glass); padding-top: 30px; margin-top: 20px; font-size: 0.7rem; color: var(--text-secondary); }
+        .footer-icons { display: flex; justify-content: center; gap: 25px; margin-bottom: 20px; }
+        .footer-icons a { width: 50px; height: 50px; border-radius: 50%; background: var(--btn-bg); color: var(--text-main); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; border: 1px solid var(--border-glass); transition: 0.4s; }
+        .footer-icons a:hover { background: var(--gold-gradient); color: var(--kn-black); transform: translateY(-5px) scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card">
+        <button class="theme-toggle" onclick="toggleTheme()"><i class="fas fa-sun"></i></button>
+
+        <div class="profile-section">
+            <img src="./WhatsApp Image 2026-01-31 at 20.41.39.jpeg" alt="STUDIO KN BARBER" class="profile-img">
+            <h1>STUDIO KN BARBER</h1>
+            <h2>Luxo & Estilo Premium</h2>
+            <p class="bio-text">Mais que um corte, uma experiência de alto padrão. Onde a tradição encontra o luxo.</p>
+        </div>
+
+        <div class="action-grid">
+            <a href="https://wa.me/5551981029643" class="btn-action"><i class="fab fa-whatsapp"></i> <span>Contato</span></a>
+            <a href="#" class="btn-action"><i class="fas fa-location-arrow"></i> <span>Localização</span></a>
+        </div>
+
+        <div class="hours-section">
+            <div class="hours-title"><i class="far fa-clock"></i> Horário de Atendimento</div>
+            <div class="hours-row"><span>Segunda - Sexta</span><span>09:00 - 20:00 <span class="status-open">ABERTO</span></span></div>
+            <div class="hours-row"><span>Sábado</span><span>09:00 - 18:00</span></div>
+            <div class="hours-row"><span>Domingo</span><span class="status-closed">FECHADO</span></div>
+        </div>
+
+        <div class="section-header"><h3>Nossos Serviços</h3></div>
+        <div class="carousel-container">
+            <div class="nav-btn nav-left" onclick="scrollServices(-1)"><i class="fas fa-chevron-left"></i></div>
+            <div class="carousel-track-manual" id="servicesTrack">
+                <div class="service-card"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=2070&auto=format&fit=crop"><div class="service-info"><h4>Corte Premium</h4><span>R$ 60,00</span></div></div>
+                <div class="service-card"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop"><div class="service-info"><h4>Barba Real</h4><span>R$ 50,00</span></div></div>
+                <div class="service-card"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=2070&auto=format&fit=crop"><div class="service-info"><h4>Combo Luxo</h4><span>R$ 100,00</span></div></div>
+                <div class="service-card"><img src="https://images.unsplash.com/photo-1599351431202-6e0005a7837f?q=80&w=1968&auto=format&fit=crop"><div class="service-info"><h4>Acabamento Ouro</h4><span>R$ 30,00</span></div></div>
+            </div>
+            <div class="nav-btn nav-right" onclick="scrollServices(1)"><i class="fas fa-chevron-right"></i></div>
+        </div>
+
+        <div class="section-header"><h3>O Mestre</h3></div>
+        <div class="single-barber-container">
+            <div class="team-card">
+                <img src="https://images.unsplash.com/photo-1534030347209-7147fd2e7a33?q=80&w=2070&auto=format&fit=crop" class="team-avatar">
+                <div class="team-name">KN Barber</div>
+                <div class="team-role">Proprietário & Especialista</div>
+                <div class="team-social">
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/5551981029643" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 30px;"><h3>Agendamento Online</h3></div>
+        <div class="schedule-form">
+            <div class="form-group"><label class="form-label">Seu Nome</label><input type="text" id="clientName" class="form-input" placeholder="Ex: João da Silva"></div>
+            <div class="form-group"><label class="form-label">Serviço Desejado</label><select id="serviceSelect" class="form-select"><option value="" disabled selected>Selecione...</option><option value="Corte Premium">Corte Premium</option><option value="Barba Real">Barba Real</option><option value="Combo Luxo">Combo Luxo</option></select></div>
+            <div class="form-group"><label class="form-label">Profissional</label><select id="barberSelect" class="form-select"><option value="KN Barber">KN Barber</option></select></div>
+            <div class="form-row">
+                <div class="form-group"><label class="form-label">Data</label><input type="date" id="dateSelect" class="form-input"></div>
+                <div class="form-group"><label class="form-label">Horário</label><select id="timeSelect" class="form-select"><option value="09:00">09:00</option><option value="10:00">10:00</option><option value="11:00">11:00</option><option value="13:00">13:00</option><option value="14:00">14:00</option><option value="15:00">15:00</option><option value="16:00">16:00</option><option value="17:00">17:00</option><option value="18:00">18:00</option><option value="19:00">19:00</option></select></div>
+            </div>
+            <button onclick="agendarWhatsApp()" class="btn-schedule"><i class="fab fa-whatsapp"></i> Confirmar Agendamento</button>
+        </div>
+
+        <div class="section-header"><h3>Dúvidas Comuns</h3></div>
+        <div class="faq-container">
+            <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question">Preciso agendar? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Sim, recomendamos agendar para garantir seu horário e a melhor experiência.</div></div>
+            <div class="faq-item" onclick="toggleFaq(this)"><div class="faq-question">Aceita Cartão? <i class="fas fa-chevron-down"></i></div><div class="faq-answer">Sim, aceitamos todas as bandeiras e PIX.</div></div>
+        </div>
+
+        <div class="section-header"><h3>O que dizem</h3></div>
+        <div class="carousel-wrapper">
+            <div class="carousel-track-feedback">
+                <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"Experiência incrível, ambiente de alto nível e corte perfeito."</p><span class="feedback-author">- Ricardo Oliveira</span></div>
+                <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"O melhor atendimento que já tive em uma barbearia."</p><span class="feedback-author">- Felipe Costa</span></div>
+                <div class="feedback-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="feedback-text">"Profissionalismo e qualidade sem igual. Recomendo."</p><span class="feedback-author">- Lucas M.</span></div>
+            </div>
+        </div>
+
+        <div class="cta-container">
+            <a href="#clientName" class="cta-box-final">
+                <h2 class="cta-title">Agende seu Horário</h2>
+                <p class="cta-sub">Garanta sua experiência premium.</p>
+                <div class="cta-btn-inner">Reservar Agora</div>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-icons">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <p>© 2026 STUDIO KN BARBER.</p>
+            <p style="margin-top:5px; opacity:0.5; font-size:0.6rem;">By Coutinho Tech</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('light-theme');
+            const icon = document.querySelector('.theme-toggle i');
+            if(body.classList.contains('light-theme')){ icon.classList.replace('fa-sun', 'fa-moon'); localStorage.setItem('theme', 'light'); } 
+            else { icon.classList.replace('fa-moon', 'fa-sun'); localStorage.setItem('theme', 'dark'); }
+        }
+        if(localStorage.getItem('theme') === 'light') { document.body.classList.add('light-theme'); document.querySelector('.theme-toggle i').classList.replace('fa-sun', 'fa-moon'); }
+
+        function agendarWhatsApp() {
+            const nome = document.getElementById('clientName').value;
+            const servico = document.getElementById('serviceSelect').value;
+            const barbeiro = document.getElementById('barberSelect').value;
+            const data = document.getElementById('dateSelect').value;
+            const hora = document.getElementById('timeSelect').value;
+            
+            if(!nome || !servico || !data || !hora) { alert("Por favor, preencha todos os campos para agendar."); return; }
+            
+            const dataObj = new Date(data);
+            const dataFormatada = dataObj.toLocaleDateString('pt-BR', {timeZone: 'UTC'});
+            
+            const mensagem = `Olá! Gostaria de agendar um horário.%0A%0A*Cliente:* ${nome}%0A*Serviço:* ${servico}%0A*Profissional:* ${barbeiro}%0A*Data:* ${dataFormatada}%0A*Horário:* ${hora}%0A%0AAguardo confirmação!`;
+            window.open(`https://wa.me/5551981029643?text=${mensagem}`, '_blank');
+        }
+
+        function scrollServices(direction) {
+            const track = document.getElementById('servicesTrack');
+            track.scrollBy({ left: direction * 175, behavior: 'smooth' });
+        }
+
+        function toggleFaq(element) { element.classList.toggle('active'); }
+    </script>
+</body>
+</html>
